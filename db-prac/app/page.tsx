@@ -33,8 +33,10 @@ export default function ItemsList() {
 
   return (
     <>
-    <button onClick={() => addStudent("Leeyam Zedrik S. Dela Vega", 17, "12-STEM 2", "2")}>Add User</button>
-    <button onClick={() => editStudent("2")}>Legal age (edit student)</button>
+    <div className="flex justify-between gap-3 flex-wrap w-full bg-black">
+      <button onClick={() => addStudent("Leeyam Zedrik S. Dela Vega", 17, "12-STEM 2", "2")}>Add User</button>
+      <button onClick={() => editStudent("2")}>Legal age. (edit student)</button>
+    </div>
     </>
   );
 }
