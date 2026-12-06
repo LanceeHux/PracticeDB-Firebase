@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link"
 import { useState } from "react";
 import {
   collection,
@@ -11,6 +12,7 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+
 
 export default function ItemsList() {
   const [users, setUsers] = useState([]);
@@ -113,6 +115,7 @@ export default function ItemsList() {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             collection: users
           </span>
+          <Link href="/main" className="border border-zinc-800 rounded-full w-[50%] text-zinc-400 text-xs p-2">prototype multi db</Link>
         </header>
 
         {/* Action Deck */}
