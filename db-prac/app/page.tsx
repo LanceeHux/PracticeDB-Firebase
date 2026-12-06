@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, getDocs, addDoc, doc, setDoc, updateDoc, deleteDoc } from "firebase/firestore";
+import { collection, getDocs, getDoc, addDoc, doc, setDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import "./globals.css"
 export default function ItemsList() {
@@ -39,6 +39,24 @@ export default function ItemsList() {
       alert(error)
     }
   }
+  const trackStudent = async (userId) => {
+    try {
+      const snap = await getDoc(doc(db, "users", "2"))
+      console.log(snap.data().name)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  const trackStudents = async() => {
+    try {
+      const querySnapshot = await getDocs(collection(db, "users"));
+      querySnapshot.forEach((doc) => {
+        console.log(doc.id, ": ", doc.data())
+      })
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   return (
     <>
@@ -46,6 +64,8 @@ export default function ItemsList() {
       <button onClick={() => addStudent("Leeyam Zedrik S. Dela Vega", 17, "12-STEM 2", "2")}>Add User</button>
       <button onClick={() => editStudent("2")}>Legal age. (edit student)</button>
       <button onClick={() => deleteStudent("userID_1")}>Delete Student</button>
+      <button onClick={() => trackStudent("2")}>Track student</button>
+      <button onClick={() => trackStudents()}>Track Students</button>
     </div>
     </>
   );
