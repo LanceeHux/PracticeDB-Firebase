@@ -47,13 +47,14 @@ export default function ItemsList() {
       console.error(error)
     }
   }
-  const trackStudents = async() => {
+  const trackStudents = async () => {
     try {
       const querySnapshot = await getDocs(collection(db, "users"));
-      querySnapshot.forEach((doc) => {
-        console.log(doc.id, ": ", doc.data())
-        setUsers(...users, doc.data());
-      })
+      const list = querySnapshot.docs.map(user => ({
+        id: user.id,
+        ... user.data()
+      }))
+      setUsers(list)
     } catch (error) {
       console.error(error)
     }
@@ -64,14 +65,17 @@ export default function ItemsList() {
     <div className="flex justify-between gap-3 flex-wrap w-full w-[80%] bg-[#1c1c1c] p-5">
       <button onClick={() => addStudent("Leeyam Zedrik S. Dela Vega", 17, "12-STEM 2", "2")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Add User</button>
       <button onClick={() => editStudent("2")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Legal age. (edit student)</button>
-      <button onClick={() => deleteStudent("userID_1")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Delete Student</button>
+      <button onClick={() => deleteStudent("WamsXurxU5QR9fIw9zdv")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Delete Student</button>
       <button onClick={() => trackStudent("2")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Track student</button>
       <button onClick={() => trackStudents()} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Track Students</button>
     </div> 
     <div>
-      {users.map((i) => {
-        <p key={i}>{i}</p>
-      })}
+      {users.map((user, index) => (
+        <div key={user.id}>
+          <p>{user.name}</p>
+          <p>{user.id}</p>
+        </div>
+      ))}
     </div>
     </>
   );
