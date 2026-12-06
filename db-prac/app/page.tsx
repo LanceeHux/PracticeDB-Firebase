@@ -67,7 +67,7 @@ export default function ItemsList() {
       <button onClick={() => deleteStudent("userID_1")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Delete Student</button>
       <button onClick={() => trackStudent("2")} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Track student</button>
       <button onClick={() => trackStudents()} className="p-2 px-2.5 py-3 rounded-md bg-white tracking-wide uppercase">Track Students</button>
-    </div>
+    </div> 
     <div>
       {users.map((i) => {
         <p key={i}>{i}</p>
